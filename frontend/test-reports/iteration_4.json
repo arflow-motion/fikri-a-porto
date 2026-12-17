@@ -1,0 +1,45 @@
+{
+  "summary": "Frontend-only responsive regression completed. Production build, desktop/tablet/mobile overflow checks, About placeholder and portrait, project modal, media toggles, navigation, back-to-top, and page error checks passed. A measurable hero title/side-note overlap remains on desktop and tablet.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {
+        "component": "Hero side note",
+        "issue": "The hero side note intersects the hero title bounding box on desktop and tablet, causing the note text to render over the ARIF/RACHMAN heading. Desktop intersection: title y=196–639, note y=475–556; tablet intersection: title y=266–480, note y=479–560.",
+        "selector": ".hero-side-note",
+        "priority": "HIGH"
+      }
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {
+        "screen": "Project detail modal / testability",
+        "issues": [
+          "The underlying project placeholder and modal placeholder still share the same label-derived data-testid while a modal is open, creating duplicate critical test IDs."
+        ]
+      }
+    ]
+  },
+  "test_report_links": ["/app/test_reports/iteration_4.json"],
+  "action_items": [
+    "Reposition or constrain .hero-side-note at desktop/tablet widths so it does not overlap .hero-title; retest visual containment at 1920px and 768px.",
+    "Optionally keep the modal PlaceholderFrame test ID unique with its existing suffix support."
+  ],
+  "critical_code_review_comments": [
+    "Hero side note uses absolute positioning (left:52%, top:36%) without collision-aware spacing against the fluid hero title, so the layout requirement fails at desktop/tablet sizes.",
+    "Project modal renders a second label-derived PlaceholderFrame test ID identical to the underlying project card while open."
+  ],
+  "updated_files": ["/app/test_reports/iteration_4.json"],
+  "success_rate": {
+    "backend": "N/A",
+    "frontend": "90%"
+  },
+  "seed_data_creation": "None",
+  "retest_needed": true,
+  "should_call_test_agent_after_fix": true,
+  "context_for_next_testing_agent": "Build passes. All requested controls and responsive width checks passed. Focus retest on hero title/side-note collision at desktop/tablet, then verify mobile and modal test ID uniqueness.",
+  "rca of the issue": "The hero title scales with a large viewport-dependent font size while .hero-side-note remains absolutely positioned at a fixed percentage (left:52%, top:36%). Their bounding boxes overlap at 1920px and 768px. Mobile overrides the note to position:relative, avoiding the collision there."
+}
